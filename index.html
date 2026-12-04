@@ -119,6 +119,27 @@ function markOpened(button) {
 }
 document.querySelector(".close").addEventListener("click", tuckOffer);
 document.querySelector(".tab").addEventListener("click", showOffer);
+document.querySelector(".panel a").addEventListener("click", (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const url = event.currentTarget.href;
+  const ua = navigator.userAgent || "";
+  const inApp = /Instagram|KAKAOTALK|FBAN|FBAV|FB_IAB|FB4A|FBIOS|Line\/|NAVER|KAKAOSTORY|DaumApps|Band\/|everytimeapp/i.test(ua);
+  event.preventDefault();
+  if (/kakaotalk/i.test(ua)) {
+    location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+    return;
+  }
+  if (inApp && /Android/i.test(ua)) {
+    location.href = "intent://" + url.replace(/^https?:\/\//i, "") + "#Intent;scheme=https;end";
+    return;
+  }
+  if (inApp) {
+    location.href = "x-safari-" + url;
+    return;
+  }
+  const opened = window.open(url, "_blank", "noopener,noreferrer");
+  if (opened) opened.opener = null;
+});
 function openFromHash() {
   const n = shadeNumber(location.hash);
   if (!n) return;
