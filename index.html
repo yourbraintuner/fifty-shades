@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fifty Shades of Wealth Resistance</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fifty Shades of Wealth Resistance">
+<meta property="og:description" content="Tap the card that stings. It turns over. The prescription is on the back.">
+<meta property="og:image" content="https://yourbraintuner.github.io/fifty-shades/cards/01-I.jpg">
+<meta property="og:url" content="https://yourbraintuner.github.io/fifty-shades/">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -101,7 +106,7 @@ for (const card of cards) {
 }
 function shadeMessage(card) {
   const n = Number(card.n);
-  const url = "https://yourbraintuner.github.io/fifty-shades/#" + n;
+  const url = "https://yourbraintuner.github.io/fifty-shades/shade/" + n + ".html";
   const title = "Shade " + n + ". " + card.title;
   return { title: title, text: card.move, url: url, full: title + ".\n" + card.move + "\n" + url };
 }
