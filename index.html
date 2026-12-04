@@ -60,22 +60,54 @@ for (const card of cards) {
   const button = document.createElement("button");
   button.className = "card";
   button.type = "button";
+  button.id = "shade-" + Number(card.n);
   button.setAttribute("aria-label", "Shade " + card.n + ". " + card.title);
   button.innerHTML = '<div class="inner"><div class="face front"><img alt="" src="cards/' + card.file + '"></div><div class="face back"><p class="num">Shade ' + card.n + '</p><h2></h2><p class="move"></p></div></div>';
   button.querySelector("h2").textContent = card.title;
   button.querySelector(".move").textContent = card.move;
   button.addEventListener("click", () => {
+    const opening = !button.classList.contains("on");
     button.classList.toggle("on");
-    if (!button.classList.contains("on")) return;
-    button.dataset.opened = "1";
-    const opened = deck.querySelectorAll("button.card[data-opened]").length;
-    if (opened >= 3) {
-      document.body.classList.add("has-next");
-      document.querySelector(".next").removeAttribute("aria-hidden");
+    if (opening) {
+      markOpened(button);
+      setHash(Number(card.n));
+    } else if (shadeNumber(location.hash) === Number(card.n)) {
+      setHash(0);
     }
   });
   deck.appendChild(button);
 }
+function shadeNumber(value) {
+  const match = String(value).replace(/^#/, "").match(/^(?:shade-)?0*(\d{1,2})$/i);
+  if (!match) return 0;
+  const n = Number(match[1]);
+  return n >= 1 && n <= 50 ? n : 0;
+}
+function setHash(n) {
+  const next = n ? "#" + n : location.pathname + location.search;
+  if ((n ? location.hash : "") !== (n ? "#" + n : "") || (!n && location.hash)) {
+    history.replaceState(null, "", next);
+  }
+}
+function markOpened(button) {
+  button.dataset.opened = "1";
+  if (deck.querySelectorAll("button.card[data-opened]").length >= 3) {
+    document.body.classList.add("has-next");
+    document.querySelector(".next").removeAttribute("aria-hidden");
+  }
+}
+function openFromHash() {
+  const n = shadeNumber(location.hash);
+  if (!n) return;
+  const button = document.getElementById("shade-" + n);
+  if (!button) return;
+  button.classList.add("on");
+  markOpened(button);
+  setHash(n);
+  button.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+openFromHash();
+window.addEventListener("hashchange", openFromHash);
 </script>
 </body>
 </html>
